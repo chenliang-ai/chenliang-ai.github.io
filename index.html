@@ -162,10 +162,44 @@
   .foot a:hover{color:var(--accent)}
   .foot .sp{flex:1}
 
+  /* 页脚三个图标：邮箱 / LinkedIn / 简历 */
+  .foot .ic{display:inline-flex;gap:1.15rem;align-items:center}
+  .foot .ic a{display:inline-flex;color:var(--soft);
+              transition:color .22s ease,transform .22s ease}
+  .foot .ic a:hover{color:var(--accent);transform:translateY(-1px)}
+  .foot .ic svg{width:19px;height:19px;display:block;fill:currentColor}
+
+  /* ================= Journey 时间线 ================= */
+  .journey{max-width:var(--max);margin:0 auto;
+           padding:clamp(3.2rem,8vh,5.2rem) var(--gut) 0}
+  .journey h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
+              letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
+              margin:0 0 1.7rem}
+  .journey ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+  .journey li{position:relative;display:grid;
+              grid-template-columns:minmax(0,5.4rem) minmax(0,1fr);
+              gap:0 clamp(0.9rem,2.4vw,1.7rem);
+              padding:0 0 1.15rem clamp(1.1rem,2.6vw,1.8rem)}
+  .journey li::before{content:"";position:absolute;left:-3.5px;top:0.55em;
+              width:6px;height:6px;border-radius:50%;background:var(--rule)}
+  .journey li.now::before{background:var(--accent);
+              box-shadow:0 0 0 3px rgba(156,70,21,0.14)}
+  .journey .yr{font-family:var(--mono);font-size:0.71rem;letter-spacing:0.05em;
+              color:var(--faint);padding-top:0.36em;white-space:nowrap}
+  .journey .ev{font-size:0.95rem;line-height:1.63;color:var(--read)}
+  .journey .ev b{font-weight:400;color:var(--ink)}
+  .journey .ev a{color:var(--ink);text-decoration:none;
+              border-bottom:1px solid var(--rule);transition:color .2s,border-color .2s}
+  .journey .ev a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:560px){
+    .journey li{grid-template-columns:minmax(0,1fr);padding-bottom:1.3rem}
+    .journey .yr{padding-top:0;padding-bottom:0.15rem}
+  }
+
   /* 加 ?still=1 打开：只留 3D，用来重新生成静态兜底图 */
   body.still .top,body.still .plate,body.still .cue,body.still #pins,
   body.still #loading,body.still .intro,body.still .works,
-  body.still .cite,body.still .foot{display:none!important}
+  body.still .cite,body.still .foot,body.still .journey{display:none!important}
 
   /* 没有 WebGL 时整块舞台退成纵向排版，不然静态图会盖住姓名 */
   body.noweb #stage{height:auto;padding-bottom:1.4rem;display:flex;flex-direction:column}
@@ -234,6 +268,17 @@
        My work sits between the model and the person reading it: clinical reports rewritten for
        the patient, a decision tree redrawn until a student could follow it alone, a segmentation
        failure traced back to the words we used to ask for it.</p>
+    <p>Two labs taught me the two halves of that problem. At the
+       <a href="https://techlab.ucsf.edu/" target="_blank" rel="noopener">UCSF TECH Lab</a>,
+       with PI <a href="https://peterwashington.github.io" target="_blank" rel="noopener">Peter Y. Washington</a>,
+       I built the interfaces &mdash; a clinician should be able to argue with a decision
+       boundary, not nod at a definition of overfitting. At FortyFive Labs I wrote what comes
+       earlier: the operator SOP and the 100-task taxonomy that decide what a policy ever
+       gets to see.</p>
+    <p>Outside all of this I watch birds &mdash; 162 species, 1,211 photographs, most of them
+       within a day&rsquo;s drive of the Bay. <i>rookie to roc</i> came out of that: a passport of
+       every bird I have met, each one returned as the creature the
+       <i>Classic of Mountains and Seas</i> says it is.</p>
     <p class="meta">
       <span>Senior &middot; graduating May 2027</span>
       <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">co-author, <i>npj Digital Medicine</i> 2026 &nearr;</a>
@@ -318,12 +363,67 @@
   using generative AI tools. <i>npj Digital Medicine</i> 9, 609 (2026).
   <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">doi &nearr;</a></p>
 
+<section class="journey">
+  <h3>Journey</h3>
+  <ol>
+    <li><span class="yr">2021&ndash;25</span><span class="ev">
+      <b>Ca&ntilde;ada College</b> &mdash; community college on the Peninsula. Founded the
+      Chinese Culture Club and ran it for two years: 80+ members, events up to 300 people.</span></li>
+
+    <li><span class="yr">2023&ndash;24</span><span class="ev">
+      <b>Institute of Microbiology, CAS</b> &mdash; synthetic microbiome consortia for
+      low-temperature straw degradation, including in-situ field burial and recovery.</span></li>
+
+    <li><span class="yr">2024</span><span class="ev">
+      <b>Berkeley China Summit</b> &mdash; marketing and events lead. 3,500+ campaign clicks,
+      268 tickets sold. Same year: scripts and interview outlines for
+      <b>Qingnian Pavilion</b>, an education channel that reached a million followers
+      in three months.</span></li>
+
+    <li><span class="yr">2025</span><span class="ev">
+      Transferred to <b>UC Berkeley</b> &mdash; Molecular &amp; Cell Biology,
+      minor in Data Science.</span></li>
+
+    <li><span class="yr">2025</span><span class="ev">
+      <b>Peking University Third Hospital</b>, Central Laboratory &mdash; stroke-immunology
+      assays at the bench: Western blot, ddPCR, cytokine panels, macrophage culture.</span></li>
+
+    <li><span class="yr">2025</span><span class="ev">
+      <b>Art &amp; Technology Week</b>, Tsinghua University Art Museum &mdash; thematic planning
+      and end-to-end execution: 2 exhibitions, 20 sessions, ~200 participants.
+      <a href="work-art-technology.html">Read &rarr;</a></span></li>
+
+    <li><span class="yr">2025&ndash;26</span><span class="ev">
+      <b>UCSF TECH Lab</b>, Clinical Informatics &mdash; interactive interfaces for clinical
+      AI literacy, with PI Peter Y. Washington.
+      <a href="work-clinical-ai.html">Read &rarr;</a></span></li>
+
+    <li><span class="yr">2026</span><span class="ev">
+      <b>FortyFive Labs</b>, Cambridge MA &mdash; wrote the collection protocol for a
+      robot-learning dataset: an operator SOP and a 100-task taxonomy.
+      <a href="work-robot-data.html">Read &rarr;</a></span></li>
+
+    <li><span class="yr">2026</span><span class="ev">
+      First paper out &mdash; co-author on
+      <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener"><i>npj Digital Medicine</i> 9, 609 &nearr;</a>.
+      Same year: 162 species and 1,211 photographs in the field, which became
+      <b>rookie to roc</b>.</span></li>
+
+    <li class="now"><span class="yr">2027</span><span class="ev">
+      Graduating <b>May 2027</b>. Looking for a group where collection design and
+      interface design are treated as research, not as setup.</span></li>
+  </ol>
+</section>
+
 <footer class="foot">
   <span>Chen Liang</span>
   <span class="sp"></span>
+  <span class="ic">
+    <a href="mailto:alphee@berkeley.edu" aria-label="Email" title="alphee@berkeley.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.3A1.3 1.3 0 0 1 3.3 4h17.4A1.3 1.3 0 0 1 22 5.3v.3l-9.46 5.3a1.1 1.1 0 0 1-1.08 0L2 5.6Zm0 2.6 9.03 5.06a2.1 2.1 0 0 0 1.94 0L22 7.9v10.8a1.3 1.3 0 0 1-1.3 1.3H3.3A1.3 1.3 0 0 1 2 18.7Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/chen-liang-979bba273" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.01 2.5 2.5 0 0 1 0-5.01ZM3.04 9.3h3.88V21H3.04Zm6.38 0h3.72v1.6h.05c.52-.98 1.78-2.01 3.67-2.01 3.92 0 4.65 2.58 4.65 5.94V21h-3.88v-5.41c0-1.29-.03-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H9.42Z"/></svg></a>
+    <a href="cv.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF" title="Resume, PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 2h7.3l5 5v14.1a.9.9 0 0 1-.9.9H6.2a.9.9 0 0 1-.9-.9V2.9a.9.9 0 0 1 .9-.9Zm7.5 1.7v3.6h3.6ZM8.3 11.2h7.4v1.5H8.3Zm0 3.4h7.4v1.5H8.3Zm0 3.4h4.8v1.5H8.3Z"/></svg></a>
+  </span>
   <a href="cv.html">full cv</a>
-  <a href="mailto:alphee@berkeley.edu">alphee@berkeley.edu</a>
-  <a href="https://www.linkedin.com/in/chen-liang-979bba273" target="_blank" rel="noopener">linkedin &nearr;</a>
 </footer>
 
 <canvas id="burst"></canvas>
