@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical AI Literacy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Chivo:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v8">
+
+<header class="case-head">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr;&nbsp;&nbsp;Chen Liang</a>
+    <p class="kicker">UCSF TECH Lab &middot; Nov 2025&ndash;May 2026 &middot; Research Assistant</p>
+    <h1>Teaching clinicians what a model is doing</h1>
+    <p class="standfirst">With the Division of Clinical Informatics and Digital Transformation at UCSF, under Peter Y. Washington. The work became a perspective paper in npj Digital Medicine on building interactive learning interfaces for AI in health professions education.</p>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Problem</h2>
+    <div class="sec-body prose">
+      <p>Clinicians are being asked to use models whose failure modes they have no way to inspect. The standard remedy is a lecture on overfitting, which produces people who can define the word and still cannot tell when it is happening to them.</p>
+      <p>The premise we worked from is that these concepts are not hard, only invisible. Made visible and manipulable, with variables a clinician already reasons about, they stop being statistics vocabulary and become clinical judgment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Figure</h2>
+    <div class="sec-body prose">
+      <p>The shape of it &mdash; a tree fit to the same patients at every depth. Drag the control and watch where the model stops describing a population and starts memorizing individuals.</p>
+      <figure class="demo">
+        <div class="demo-frame"><canvas id="cart" aria-label="Decision tree boundary at adjustable depth"></canvas></div>
+        <div class="demo-controls">
+          <label for="depth">Tree depth</label>
+          <input id="depth" type="range" min="1" max="8" value="3" step="1">
+          <span class="readout" id="readout">d = 3</span>
+        </div>
+        <figcaption>120 simulated patients, 70 / 50 train and held-out split, 12% label noise. Axis-aligned CART fit live in the browser. Past depth four, held-out accuracy falls while training accuracy keeps climbing &mdash; the gap is the whole lesson, and it is much harder to argue with when you are the one moving the slider.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Interfaces</h2>
+    <div class="sec-body prose">
+      <p>I designed interactive tools for three concepts that matter at the bedside:</p>
+      <ul>
+        <li><strong>Decision-tree depth.</strong> Pull the depth up and watch the boundary fragment around individual patients &mdash; the point at which a tree stops describing a population and starts memorizing it.</li>
+        <li><strong>Overfitting.</strong> Training and held-out performance drawn on the same axes, so the gap is the lesson rather than a footnote.</li>
+        <li><strong>Logistic-regression coefficients.</strong> What a coefficient actually licenses you to say, in real clinical units, so the interpretation can be checked against intuition.</li>
+      </ul>
+      <p>Each used clinically meaningful variables rather than synthetic features. That is what makes a decision boundary something a clinician can disagree with &mdash; and disagreement is the point at which someone is finally reading the model instead of trusting it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Method</h2>
+    <div class="sec-body prose">
+      <p>The interfaces were generated with LLM tooling, which turned out to be the interesting problem. A one-shot prompt produces a plausible visualization that does not reliably exhibit the behavior you are trying to teach &mdash; the overfitting demo that does not overfit, the tree that splits on noise in a way that happens to look tidy.</p>
+      <p>So I wrote the prompts as a specification: what data to generate and with what structure, how features map to interpretation, which metrics to compute and display. I built several prototype iterations, including a hand-written CART implementation and a set of prompt-to-error examples for the paper, and used them to work out which prompt constraints were load-bearing. The deliverable was less a set of pages than a repeatable procedure for producing teaching interfaces that actually demonstrate the trade-off they claim to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Paper</h2>
+    <div class="sec-body">
+      <p class="citation">
+        Washington, P., Muniyappa, A., <span class="me">Liang, C.</span>, et al.
+        Developing interactive learning interfaces for teaching AI in health professions education using generative AI tools.
+        <span class="venue">npj Digital Medicine</span> 9, 609 (2026).
+      </p>
+      <a class="doi" href="https://doi.org/10.1038/s41746-026-03124-0">doi.org/10.1038/s41746-026-03124-0 &nearr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">Chen Liang</a></span>
+    <span>Figure is a simplified reconstruction, not lab material</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('cart');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var slider = document.getElementById('depth');
+  var readout = document.getElementById('readout');
+
+  var seed = 8812;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+
+  // 120 simulated patients. x = age (20-90), y = CRP (0-60), both normalized.
+  // True risk rises with both, with 12% label noise so depth can overfit.
+  var all = [];
+  for (var i = 0; i < 120; i++) {
+    var x = rnd(), y = rnd();
+    var risk = 0.55 * x + 0.75 * y - 0.18 * Math.sin(x * 5.5);
+    var c = risk > 0.62 ? 1 : 0;
+    if (rnd() < 0.12) c = 1 - c;
+    all.push({ x: x, y: y, c: c });
+  }
+  var train = all.slice(0, 70), test = all.slice(70);
+
+  function gini(p) {
+    if (!p.length) return 0;
+    var n = 0;
+    for (var i = 0; i < p.length; i++) n += p[i].c;
+    var q = n / p.length;
+    return 1 - q * q - (1 - q) * (1 - q);
+  }
+  function leaf(p) {
+    var n = 0;
+    for (var i = 0; i < p.length; i++) n += p[i].c;
+    return { leaf: true, c: n * 2 >= p.length ? 1 : 0, n: p.length };
+  }
+  function split(p) {
+    var bestScore = gini(p) * p.length - 1e-9, out = null;
+    var axes = ['x', 'y'];
+    for (var a = 0; a < 2; a++) {
+      var ax = axes[a];
+      var vals = p.map(function (q) { return q[ax]; }).sort(function (m, n) { return m - n; });
+      for (var i = 1; i < vals.length; i++) {
+        if (vals[i] === vals[i - 1]) continue;
+        var th = (vals[i] + vals[i - 1]) / 2, L = [], R = [];
+        for (var j = 0; j < p.length; j++) (p[j][ax] < th ? L : R).push(p[j]);
+        if (L.length < 3 || R.length < 3) continue;
+        var sc = gini(L) * L.length + gini(R) * R.length;
+        if (sc < bestScore) { bestScore = sc; out = { ax: ax, th: th, L: L, R: R }; }
+      }
+    }
+    return out;
+  }
+  function build(p, d, max) {
+    if (d >= max || p.length < 6 || gini(p) === 0) return leaf(p);
+    var s = split(p);
+    if (!s) return leaf(p);
+    return { ax: s.ax, th: s.th, l: build(s.L, d + 1, max), r: build(s.R, d + 1, max) };
+  }
+  function predict(t, p) {
+    while (!t.leaf) t = (p[t.ax] < t.th) ? t.l : t.r;
+    return t.c;
+  }
+  function acc(t, set) {
+    var k = 0;
+    for (var i = 0; i < set.length; i++) if (predict(t, set[i]) === set[i].c) k++;
+    return k / set.length;
+  }
+
+  var W, H, dpr, pad = 1;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = canvas.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  var L = 46, B = 30, T = 14, R = 12;
+  function px(x) { return L + x * (W - L - R); }
+  function py(y) { return (H - B) - y * (H - B - T); }
+
+  function regions(node, x0, x1, y0, y1) {
+    if (node.leaf) {
+      ctx.fillStyle = node.c === 1 ? 'rgba(255,180,77,0.13)' : 'rgba(91,133,255,0.12)';
+      ctx.fillRect(px(x0), py(y1), px(x1) - px(x0), py(y0) - py(y1));
+      ctx.strokeStyle = 'rgba(241,242,244,0.09)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px(x0), py(y1), px(x1) - px(x0), py(y0) - py(y1));
+      return;
+    }
+    if (node.ax === 'x') {
+      regions(node.l, x0, node.th, y0, y1);
+      regions(node.r, node.th, x1, y0, y1);
+    } else {
+      regions(node.l, x0, x1, y0, node.th);
+      regions(node.r, x0, x1, node.th, y1);
+    }
+  }
+
+  function draw(depth) {
+    var tree = build(train, 0, depth);
+    size();
+    ctx.clearRect(0, 0, W, H);
+
+    regions(tree, 0, 1, 0, 1);
+
+    // axes
+    ctx.strokeStyle = 'rgba(34,40,56,1)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(L - 0.5, T); ctx.lineTo(L - 0.5, H - B + 0.5); ctx.lineTo(W - R, H - B + 0.5);
+    ctx.stroke();
+
+    ctx.font = '500 9px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(95,102,120,1)';
+    ctx.textAlign = 'center';
+    ['20', '38', '55', '73', '90'].forEach(function (t, i) { ctx.fillText(t, px(i / 4), H - B + 15); });
+    ctx.fillText('AGE  ( YEARS )', (L + W - R) / 2, H - B + 26);
+    ctx.save();
+    ctx.translate(13, (T + H - B) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('CRP  ( MG / L )', 0, 0);
+    ctx.restore();
+    ctx.textAlign = 'right';
+    ['0', '30', '60'].forEach(function (t, i) { ctx.fillText(t, L - 7, py(i / 2) + 3); });
+
+    // points: training filled, held-out hollow
+    function dot(p, filled) {
+      ctx.beginPath();
+      ctx.arc(px(p.x), py(p.y), filled ? 2.6 : 3, 0, Math.PI * 2);
+      var col = p.c === 1 ? '255,180,77' : '91,133,255';
+      if (filled) { ctx.fillStyle = 'rgba(' + col + ',0.95)'; ctx.fill(); }
+      else { ctx.strokeStyle = 'rgba(' + col + ',0.8)'; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    for (var i = 0; i < train.length; i++) dot(train[i], true);
+    for (var j = 0; j < test.length; j++) dot(test[j], false);
+
+    // the numbers that make the point
+    var a1 = acc(tree, train), a2 = acc(tree, test);
+    ctx.textAlign = 'right';
+    ctx.font = '500 9px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(154,161,178,1)';
+    ctx.fillText('TRAIN   ' + a1.toFixed(2), W - R - 4, T + 10);
+    ctx.fillStyle = a2 < a1 - 0.08 ? 'rgba(255,180,77,1)' : 'rgba(154,161,178,1)';
+    ctx.fillText('HELD-OUT   ' + a2.toFixed(2), W - R - 4, T + 23);
+
+    readout.textContent = 'd = ' + depth;
+  }
+
+  slider.addEventListener('input', function () { draw(+slider.value); });
+  window.addEventListener('resize', function () { draw(+slider.value); });
+  draw(+slider.value);
+})();
+</script>

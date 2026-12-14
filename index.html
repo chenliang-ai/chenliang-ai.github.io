@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chen Liang — UC Berkeley</title>
+<meta name="description" content="Chen Liang — senior at UC Berkeley, Molecular &amp; Cell Biology and Data Science. Interfaces that make a model's behaviour legible to the person it is about. Co-author, npj Digital Medicine 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Chivo:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efebe2; --ink:#1a1915; --soft:#5d574a; --faint:#6e6757;
+    --rule:#d6cfc0; --accent:#9c4615; --warm:#e7e1d3; --read:#46413a;
+    --display:"Bodoni Moda","Didot","Songti SC",Georgia,serif;
+    --body:"Chivo",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
+           "Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono","PingFang SC",Menlo,monospace;
+    --gut: clamp(1.4rem, 4.2vw, 4rem);
+    --max: 72rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+       overflow-x:hidden}
+  a{color:inherit}
+
+  /* ================= 顶条 ================= */
+  .top{position:absolute;top:0;left:0;right:0;z-index:6;
+       max-width:var(--max);margin:0 auto;
+       display:flex;justify-content:space-between;align-items:center;
+       padding:clamp(1rem,2.6vh,1.5rem) var(--gut);
+       font-family:var(--mono);font-size:0.74rem;letter-spacing:0.1em;color:var(--faint)}
+  .top a{text-decoration:none;transition:color .22s}
+  .top a:hover{color:var(--accent)}
+  .top .r{display:flex;gap:1.3rem}
+
+  /* ================= 3D 展台 ================= */
+  #stage{position:relative;height:clamp(30rem,82svh,62rem);overflow:hidden;
+         background:radial-gradient(62% 58% at 58% 50%, #f7f4ed 0%, #e6e0d1 100%)}
+  #cv{display:block;width:100%;height:100%;position:relative;z-index:2}
+  /* 房子底下垫一道柔影，不然浅底上它会飘着 */
+  #stage .floor{position:absolute;left:0;top:0;z-index:1;width:34rem;height:6.5rem;
+                opacity:0;transition:opacity 1.2s .6s;will-change:transform;
+                background:radial-gradient(ellipse at center,
+                           rgba(92,74,44,.30) 0%, rgba(92,74,44,.11) 38%, transparent 68%);
+                filter:blur(12px);pointer-events:none}
+  #stage .floor.in{opacity:1}
+
+  /* 背景全宽，但里面的字和下面的正文对齐到同一条栏 */
+  .rail{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;
+        max-width:var(--max);margin:0 auto;padding:0 var(--gut);pointer-events:none}
+  .plate{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);z-index:4;
+         pointer-events:none;max-width:min(23rem,42vw);
+         opacity:0;transition:opacity 1s .2s}
+  .plate.in{opacity:1}
+  .plate .eyebrow{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.17em;
+                  text-transform:uppercase;color:var(--faint);margin:0 0 0.9rem}
+  .plate h1{font-family:var(--display);font-optical-sizing:auto;font-weight:400;margin:0;line-height:0.94;
+            font-size:clamp(2.5rem,6vw,4.4rem);letter-spacing:-0.012em}
+  .plate h1 .zh{display:block;font-size:0.33em;letter-spacing:0.44em;color:var(--soft);
+                margin-top:0.8em;padding-left:0.12em}
+
+  /* ---- 物件上的热点 ---- */
+  #pins{position:absolute;inset:0;z-index:5;pointer-events:none}
+  .pin{position:absolute;left:0;top:0;border:0;background:none;padding:0;margin:0;
+       font:inherit;color:inherit;cursor:pointer;pointer-events:auto;
+       transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+  .pin.in{opacity:1}
+  .pin .ring{display:block;width:21px;height:21px;border-radius:50%;
+             border:1.3px solid rgba(40,32,20,.5);
+             background:rgba(255,252,245,.34);backdrop-filter:blur(1px);
+             transition:transform .25s,border-color .25s,background .25s}
+  .pin .ring::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;
+                    margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(40,32,20,.72);
+                    transition:background .25s}
+  .pin .halo{position:absolute;left:50%;top:50%;width:21px;height:21px;margin:-10.5px 0 0 -10.5px;
+             border-radius:50%;border:1.3px solid var(--accent);opacity:0;pointer-events:none}
+  .pin.live .halo{animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.4);opacity:0}100%{opacity:0}}
+  .pin .tag{position:absolute;left:50%;top:-0.7rem;transform:translate(-50%,-100%);
+            white-space:nowrap;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;
+            text-transform:uppercase;color:var(--ink);
+            background:rgba(252,250,245,.94);border:1px solid var(--rule);
+            padding:0.3rem 0.55rem;border-radius:2px;
+            opacity:0;transition:opacity .2s,transform .2s}
+  .pin:hover .ring,.pin:focus-visible .ring{transform:scale(1.26);
+            border-color:var(--accent);background:rgba(255,246,232,.8)}
+  .pin:hover .ring::after,.pin:focus-visible .ring::after{background:var(--accent)}
+  .pin:hover .tag,.pin:focus-visible .tag{opacity:1;transform:translate(-50%,-110%)}
+
+  .cue{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(1.1rem,3vh,1.9rem);z-index:4;
+       text-align:center;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;
+       color:var(--faint);opacity:0;transition:opacity 1s 1.4s}
+  .cue.in{opacity:1}
+  .cue b{font-weight:500;color:var(--accent)}
+
+  #loading{position:absolute;inset:0;z-index:7;display:grid;place-items:center;
+           background:var(--paper);font-family:var(--mono);font-size:0.74rem;
+           letter-spacing:0.18em;color:var(--faint);transition:opacity .9s}
+  #fallback{position:absolute;inset:0;z-index:3;display:none;place-items:center;padding:var(--gut)}
+  #fallback img{max-width:min(560px,80%);height:auto}
+
+  /* ================= 自我介绍 ================= */
+  .intro{max-width:var(--max);margin:0 auto;
+         padding:clamp(3.4rem,9vh,6rem) var(--gut) clamp(2rem,5vh,3.2rem);
+         display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,4rem)}
+  .intro .lede{font-family:var(--display);font-size:clamp(1.34rem,2.4vw,1.82rem);
+               line-height:1.44;margin:0;font-weight:500;font-optical-sizing:auto}
+  .intro .body p{margin:0 0 1.05rem;font-size:1.02rem;line-height:1.78;color:var(--read)}
+  .intro .meta{margin:1.5rem 0 0;font-family:var(--mono);font-size:0.76rem;
+               letter-spacing:0.05em;line-height:2;color:var(--faint);
+               display:flex;flex-direction:column;align-items:flex-start}
+  .intro .meta a{text-decoration:none;transition:color .22s}
+  .intro .meta a:hover{color:var(--accent)}
+
+  /* ================= 四个模块 ================= */
+  .works{max-width:var(--max);margin:0 auto;padding:0 var(--gut) clamp(2rem,6vh,4rem)}
+  .works h3{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.16em;
+            text-transform:uppercase;color:var(--faint);font-weight:400;
+            margin:0 0 1.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+  .work{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);
+        gap:clamp(1.2rem,3.4vw,3.2rem);
+        align-items:center;text-decoration:none;cursor:pointer;
+        padding:clamp(2rem,5.5vh,3.6rem) 0;border-bottom:1px solid var(--rule);
+        scroll-margin-top:2rem}
+  .work:nth-of-type(even) .shot{order:2}
+  /* order 只换了位置，列宽得跟着换，否则偶数项的图会落到窄的那一列 */
+  .work:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.38fr)}
+  .work .shot{position:relative;overflow:hidden;border:1px solid var(--rule);
+              border-radius:3px;background:var(--warm);
+              box-shadow:0 1px 2px rgba(60,48,30,.06),0 10px 26px -14px rgba(60,48,30,.35);
+              transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s}
+  .work .shot img,.work .shot video{display:block;width:100%;height:auto}
+  .work .shot .veil{position:absolute;inset:0;background:var(--paper);opacity:0;
+                    transition:opacity .35s;pointer-events:none}
+  .work:hover .shot{transform:translateY(-4px) scale(1.012);
+                    box-shadow:0 2px 4px rgba(60,48,30,.08),0 20px 40px -18px rgba(60,48,30,.45)}
+  .work .idx{font-family:var(--mono);font-size:0.71rem;letter-spacing:0.13em;
+             text-transform:uppercase;color:var(--faint);transition:color .25s}
+  .work h2{font-family:var(--display);font-optical-sizing:auto;font-weight:500;font-size:clamp(1.56rem,2.7vw,2.1rem);
+           margin:0.4rem 0 0;line-height:1.18}
+  .work p{margin:0.75rem 0 0;font-size:1rem;line-height:1.72;color:var(--read)}
+  .work .go{display:inline-flex;align-items:center;gap:0.45rem;margin-top:1rem;
+            font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--accent)}
+  .work .go::after{content:"";width:1.4rem;height:1px;background:var(--accent);
+                   transition:width .3s}
+  .work:hover .go::after{width:2.6rem}
+  .work:hover .idx{color:var(--accent)}
+
+  /* ================= 页脚 ================= */
+  .cite{max-width:var(--max);margin:0 auto;padding:0 var(--gut);
+        font-size:0.92rem;line-height:1.8;color:var(--read)}
+  .cite .me{color:var(--ink);font-weight:400}
+  .cite a{font-family:var(--mono);font-size:0.76rem;letter-spacing:0.04em;
+          text-decoration:none;color:var(--accent)}
+  .foot{max-width:var(--max);margin:0 auto;
+        padding:clamp(2.4rem,6vh,4rem) var(--gut) clamp(2.4rem,6vh,3.4rem);
+        display:flex;flex-wrap:wrap;gap:0.8rem 1.6rem;align-items:baseline;
+        font-family:var(--mono);font-size:0.74rem;letter-spacing:0.09em;color:var(--faint)}
+  .foot a{text-decoration:none;transition:color .22s}
+  .foot a:hover{color:var(--accent)}
+  .foot .sp{flex:1}
+
+  /* 加 ?still=1 打开：只留 3D，用来重新生成静态兜底图 */
+  body.still .top,body.still .plate,body.still .cue,body.still #pins,
+  body.still #loading,body.still .intro,body.still .works,
+  body.still .cite,body.still .foot{display:none!important}
+
+  /* 没有 WebGL 时整块舞台退成纵向排版，不然静态图会盖住姓名 */
+  body.noweb #stage{height:auto;padding-bottom:1.4rem;display:flex;flex-direction:column}
+  body.noweb .rail{position:static;max-width:none;padding:0;display:contents}
+  body.noweb .plate{position:static;max-width:none;transform:none;opacity:1;order:1;
+                    padding:4.6rem var(--gut) 0}
+  body.noweb #fallback{position:static;display:block;order:2;padding:1.4rem var(--gut) 0}
+  body.noweb #fallback img{display:block;margin:0 auto;max-width:min(520px,100%)}
+  body.noweb .cue{position:static;order:3;padding:1rem var(--gut) 0;text-align:left;opacity:1}
+  body.noweb .floor{display:none}
+
+  /* ================= 像素扩散转场 ================= */
+  #burst{position:fixed;inset:0;z-index:999;display:none;pointer-events:none}
+
+  @media (max-width:860px){
+    /* 窄屏整块舞台改成纵向流：高度不能再固定，否则姓名会被 overflow 裁掉 */
+    #stage{height:auto;padding-bottom:1.2rem}
+    #cv{height:42vh;height:42svh;min-height:15rem}
+    .rail{position:static;max-width:none;padding:0;pointer-events:auto}
+    .plate{position:static;max-width:none;transform:none;opacity:1;
+           padding:1.4rem var(--gut) 0}
+    .cue{position:static;left:auto;right:auto;padding:1rem var(--gut) 0;
+         text-align:left;opacity:1}
+    .intro{grid-template-columns:1fr;gap:1.4rem;padding-top:2.4rem}
+    .work{grid-template-columns:1fr;gap:1rem}
+    .work:nth-of-type(even) .shot{order:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span></span>
+  <span class="r">
+    <a href="cv.html">full cv</a>
+    <a href="https://www.linkedin.com/in/chen-liang-979bba273" target="_blank" rel="noopener">linkedin &nearr;</a>
+  </span>
+</header>
+
+<section id="stage">
+  <div class="floor"></div>
+  <canvas id="cv"></canvas>
+  <div id="pins"></div>
+
+  <div class="rail">
+    <div class="plate" id="plate">
+      <p class="eyebrow">UC Berkeley &middot; MCB &amp; Data Science</p>
+      <h1>Chen Liang</h1>
+    </div>
+    <p class="cue" id="cue">four things in this room &mdash; <b>click one</b> &middot; drag to turn</p>
+  </div>
+
+  <div id="loading">entering the room</div>
+  <div id="fallback"><img src="model/room-still.jpg?v5" alt="An isometric cutaway of a sunroom at sunset: a medical kit and a robot arm on a long bench, a slide projector throwing a decision tree onto a blind, and a crow on the balcony rail."></div>
+</section>
+
+<section class="intro">
+  <p class="lede">I build things that make a model explain itself to the person it is about &mdash;
+    a patient, a student, a stranger with a bird in their camera roll.</p>
+  <div class="body">
+    <p>Senior at UC Berkeley, studying Molecular &amp; Cell Biology with a minor in Data Science.
+       My work sits between the model and the person reading it: clinical reports rewritten for
+       the patient, a decision tree redrawn until a student could follow it alone, a segmentation
+       failure traced back to the words we used to ask for it.</p>
+    <p class="meta">
+      <span>Senior &middot; graduating May 2027</span>
+      <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">co-author, <i>npj Digital Medicine</i> 2026 &nearr;</a>
+      <a href="mailto:alphee@berkeley.edu">alphee@berkeley.edu</a>
+    </p>
+  </div>
+</section>
+
+<main class="works">
+  <h3>Four things in this room</h3>
+
+  <a class="work" id="w-kit" data-key="kit" data-tint="#f8e2a4"
+     href="https://dialighthealth.com">
+    <figure class="shot"><video class="tape" poster="media/works/kit.jpg?v5" autoplay autoplay muted loop playsinline
+             preload="metadata" aria-label="The Dialight homepage cycling through its carousel: a purple character on a warm background under the headline Days that feel like days.">
+        <source src="media/works/kit.webm?v3" type="video/webm">
+        <source src="media/works/kit.mp4?v3" type="video/mp4">
+      </video><span class="veil"></span></figure>
+    <div class="txt">
+      <span class="idx">01 &nbsp;/&nbsp; the medical kit</span>
+      <h2>Dialight</h2>
+      <p>A diagnosis is written for the clinic. Dialight rewrites it for the person holding it
+         &mdash; an AI agent for families living with kidney failure, where fixed rules do the
+         maths and a language model does the talking.</p>
+      <span class="go">dialighthealth.com</span>
+    </div>
+  </a>
+
+  <a class="work" id="w-arm" data-key="arm" data-tint="#11141c"
+     href="https://chenliang-ai.github.io/find-the-gripper/">
+    <figure class="shot"><video class="tape" poster="media/works/arm.jpg?v5" autoplay autoplay muted loop playsinline
+             preload="metadata" aria-label="The find-the-gripper homepage: a white robot arm turning slowly on a dark background.">
+        <source src="media/works/arm.webm?v3" type="video/webm">
+        <source src="media/works/arm.mp4?v3" type="video/mp4">
+      </video><span class="veil"></span></figure>
+    <div class="txt">
+      <span class="idx">02 &nbsp;/&nbsp; the robot arm</span>
+      <h2>Find the gripper</h2>
+      <p>&ldquo;White robot arm&rdquo; hits every frame. &ldquo;Black gripper&rdquo; returns
+         nothing &mdash; thirteen phrasings, threshold swept down to 0.01. The site asks you to
+         find it first, then shows you the model trying.</p>
+      <span class="go">find-the-gripper</span>
+    </div>
+  </a>
+
+  <a class="work" id="w-projector" data-key="projector" data-tint="#fafbff"
+     href="https://chenliang-ai.github.io/root2leaf/">
+    <figure class="shot"><video class="tape" poster="media/works/projector.jpg?v5" autoplay autoplay muted loop playsinline
+             preload="metadata" aria-label="The root 2 leaf page scrolling through two scatter plots that compare version 29 and version 44 of a decision tree.">
+        <source src="media/works/projector.webm?v3" type="video/webm">
+        <source src="media/works/projector.mp4?v3" type="video/mp4">
+      </video><span class="veil"></span></figure>
+    <div class="txt">
+      <span class="idx">03 &nbsp;/&nbsp; the projector</span>
+      <h2>root 2 leaf</h2>
+      <p>One paragraph, fifty-five versions. The teaching interface behind the
+         <i>npj Digital Medicine</i> paper &mdash; one decision tree, redrawn until a medical
+         student could read it without me there.</p>
+      <span class="go">root2leaf</span>
+    </div>
+  </a>
+
+  <a class="work" id="w-crow" data-key="crow" data-tint="#8ec3f6"
+     href="https://chenliang-ai.github.io/rookie-to-roc/">
+    <figure class="shot"><video class="tape" poster="media/works/crow.jpg?v5" autoplay autoplay muted loop playsinline
+             preload="metadata" aria-label="The rookie to roc homepage: an illustrated passport turning its pages, showing a crow, a pelican and a hummingbird.">
+        <source src="media/works/crow.webm?v3" type="video/webm">
+        <source src="media/works/crow.mp4?v3" type="video/mp4">
+      </video><span class="veil"></span></figure>
+    <div class="txt">
+      <span class="idx">04 &nbsp;/&nbsp; the crow</span>
+      <h2>rookie to roc</h2>
+      <p>A passport of the birds you have met. Photograph one and it comes back as the creature
+         the <i>Classic of Mountains and Seas</i> says it is, stamped and filed.</p>
+      <span class="go">rookie-to-roc</span>
+    </div>
+  </a>
+</main>
+
+<p class="cite">Washington, P., Muniyappa, A., <span class="me">Liang, C.</span>, et al.
+  Developing interactive learning interfaces for teaching AI in health professions education
+  using generative AI tools. <i>npj Digital Medicine</i> 9, 609 (2026).
+  <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">doi &nearr;</a></p>
+
+<footer class="foot">
+  <span>Chen Liang</span>
+  <span class="sp"></span>
+  <a href="cv.html">full cv</a>
+  <a href="mailto:alphee@berkeley.edu">alphee@berkeley.edu</a>
+  <a href="https://www.linkedin.com/in/chen-liang-979bba273" target="_blank" rel="noopener">linkedin &nearr;</a>
+</footer>
+
+<canvas id="burst"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script>
+
+/* =====================================================================
+   一、点一块作品 → 封面碎成像素块 → 扩散铺满屏幕 → 渐变到那个站的底色
+   跨域的站没法接管它的加载，所以到底色为止，之后交给浏览器跳转。
+   ===================================================================== */
+(function () {
+'use strict';
+var cv = document.getElementById('burst'), ctx = cv.getContext('2d');
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function burst(img, tint, done) {
+  var r = img.getBoundingClientRect();
+  var W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  cv.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  var COLS = Math.max(18, Math.min(40, Math.round(W / 46)));
+  var ROWS = Math.max(10, Math.round(COLS * H / W));
+  var mw = img.naturalWidth || img.videoWidth, mh = img.naturalHeight || img.videoHeight;
+  var iw = mw / COLS, ih = mh / ROWS;
+  var tw = W / COLS, th = H / ROWS;              // 铺满屏幕时每块的大小
+  var sw = r.width / COLS, sh = r.height / ROWS; // 现在每块的大小
+
+  var cells = [], cx = COLS / 2, cy = ROWS / 2;
+  var maxd = Math.sqrt(cx * cx + cy * cy);
+  for (var j = 0; j < ROWS; j++) for (var i = 0; i < COLS; i++) {
+    var d = Math.sqrt((i - cx) * (i - cx) + (j - cy) * (j - cy)) / maxd;
+    var ang = Math.atan2(j - cy, i - cx);
+    cells.push({ i: i, j: j, d: d, lag: d * 0.24 + Math.random() * 0.1,
+                 kx: Math.cos(ang) * (18 + Math.random() * 46),
+                 ky: Math.sin(ang) * (18 + Math.random() * 46) });
+  }
+
+  var DUR = 980, t0 = performance.now();
+  function ease(x) { return 1 - Math.pow(1 - x, 3); }
+
+  (function frame(now) {
+    var k = Math.min(1, (now - t0) / DUR);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = Math.min(1, k * 1.7);
+    ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+
+    for (var n = 0; n < cells.length; n++) {
+      var c = cells[n];
+      var p = (k - c.lag) / (1 - c.lag);
+      if (p <= 0) p = 0; else if (p > 1) p = 1;
+      var e = ease(p);
+      var x = (r.left + c.i * sw) + ((c.i * tw) - (r.left + c.i * sw)) * e;
+      var y = (r.top + c.j * sh) + ((c.j * th) - (r.top + c.j * sh)) * e;
+      x += c.kx * e; y += c.ky * e;
+      var w = sw + (tw - sw) * e, h = sh + (th - sh) * e;
+      // 块一边飞一边收小，缝隙里透出底色
+      var shrink = p < 0.3 ? 1 : 1 - (p - 0.3) / 0.7;
+      ctx.globalAlpha = Math.max(0, shrink);
+      if (shrink > 0.02) {
+        var pad = (1 - shrink) * 0.5;
+        ctx.drawImage(img, c.i * iw, c.j * ih, iw, ih,
+                      x + w * pad, y + h * pad, w * shrink, h * shrink);
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (k < 1) requestAnimationFrame(frame); else done();
+  })(t0);
+}
+
+document.querySelectorAll('.work').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;  // 新标签页照常
+    // 碎的是视频当前这一帧；视频还没解码出画面就直接跳，不硬凑动画
+    var img = a.querySelector('video') || a.querySelector('img');
+    var ok = img && (img.tagName === 'VIDEO' ? img.readyState >= 2 : img.complete);
+    if (!ok || reduce) return;
+    ev.preventDefault();
+    var href = a.getAttribute('href');
+    burst(img, a.dataset.tint || '#efebe2', function () { location.href = href; });
+  });
+});
+function hide() {
+  cv.style.display = 'none'; document.body.style.overflow = '';
+  ctx.clearRect(0, 0, cv.width, cv.height);
+}
+window.addEventListener('pageshow', hide);
+})();
+
+
+/* 只有进了视口的那一段在播，滚出去就停 */
+(function () {
+  'use strict';
+  var tapes = [].slice.call(document.querySelectorAll('video.tape'));
+  if (!tapes.length) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) {
+    tapes.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); });
+    return;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      // 标签上已经写了 autoplay，这里只管滚出视口时停、滚回来时续
+      if (e.isIntersecting) v.play().catch(function () {});
+      else v.pause();
+    });
+  }, { threshold: 0.08 });
+  tapes.forEach(function (v) { io.observe(v); });
+})();
+
+
+/* =====================================================================
+   二、3D 展台
+   ===================================================================== */
+(function () {
+'use strict';
+
+var ITEMS = [
+  // re = 可点可发光的范围；an = 热点钉在哪个零件上；to = 点了滚去哪
+  { key:'kit',       re:/^(包身|包-|十字-)/,            an:/^包身/,          to:'#w-kit',       tag:'Dialight' },
+  { key:'arm',       re:/^(爪-|指\d|臂-)/,              an:/^(爪-|指\d)/,    to:'#w-arm',       tag:'Find the gripper' },
+  { key:'projector', re:/^(幻灯|矮墙-遮阳帘|矮墙-帘杆)/, an:/^幻灯-机身$/,    to:'#w-projector', tag:'root 2 leaf' },
+  { key:'crow',      re:/^Geo_Crow/,                    an:null,             to:'#w-crow',      tag:'rookie to roc' }
+];
+
+var stage = document.getElementById('stage'),
+    cv = document.getElementById('cv'),
+    pinsEl = document.getElementById('pins'),
+    plateEl = document.getElementById('plate'),
+    cueEl = document.getElementById('cue'),
+    loading = document.getElementById('loading'),
+    fallback = document.getElementById('fallback');
+
+if (location.search.indexOf('still=1') > -1) document.body.classList.add('still');
+
+var pins = {};
+ITEMS.forEach(function (it) {
+  var b = document.createElement('button');
+  b.className = 'pin'; b.type = 'button';
+  b.setAttribute('aria-label', it.tag);
+  b.innerHTML = '<span class="halo"></span><span class="ring"></span>' +
+                '<span class="tag">' + it.tag + '</span>';
+  b.addEventListener('click', function () {
+    var el = document.querySelector(it.to);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  pinsEl.appendChild(b);
+  pins[it.key] = b;
+});
+
+function revealText() { plateEl.classList.add('in'); cueEl.classList.add('in'); }
+function noGL(msg) {
+  document.body.classList.add('noweb');
+  cv.style.display = 'none'; pinsEl.style.display = 'none';
+  loading.style.display = 'none'; fallback.style.display = '';
+  cueEl.textContent = 'four things in this room — they are all below';
+  revealText();
+  if (msg && window.console) console.warn('[room]', msg);
+}
+try {
+  var probe = document.createElement('canvas');
+  if (!(window.WebGLRenderingContext &&
+        (probe.getContext('webgl') || probe.getContext('experimental-webgl')))) throw 0;
+} catch (e) { noGL('no webgl'); return; }
+
+var renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true,
+                                           alpha: true, premultipliedAlpha: false }); }
+catch (e) { noGL('renderer failed'); return; }
+
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.92;
+renderer.setClearColor(0x000000, 0);
+
+var scene = new THREE.Scene();
+scene.background = null;   // 背景交给页面，否则会被下面的调色一起抬亮
+var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+
+var PMREM = new THREE.PMREMGenerator(renderer); PMREM.compileEquirectangularShader();
+(function env() {
+  var c = document.createElement('canvas'); c.width = 32; c.height = 128;
+  var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0.00, '#7E96C8'); gr.addColorStop(0.30, '#B8A08E');
+  gr.addColorStop(0.52, '#E0974A'); gr.addColorStop(1.00, '#A85524');
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 128);
+  var t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = PMREM.fromEquirectangular(t).texture;
+  t.dispose();
+})();
+
+function dir(x, y, z, col, inten, shadow) {
+  var l = new THREE.DirectionalLight(col, inten);
+  l.position.set(x, y, z);
+  if (shadow) {
+    l.castShadow = true;
+    l.shadow.mapSize.set(4096, 4096);
+    l.shadow.radius = 0.7;
+    var s = l.shadow.camera;
+    s.left = -11; s.right = 11; s.top = 11; s.bottom = -11; s.near = 0.5; s.far = 40;
+    l.shadow.bias = -0.00022; l.shadow.normalBias = 0.004;
+  }
+  scene.add(l); return l;
+}
+dir( 2.5, 3.4, -8.5, 0xfff0d2, 4.95, true);
+dir( 5.5, 7.5,  6.0, 0x6f9ed8, 0.72, false);
+dir( 7.6, 2.6,  7.2, 0xffcf96, 0.40, false);
+dir( 3.0, 3.4, -8.0, 0xffd0a0, 0.16, false);
+
+var az = Math.PI / 4, el = Math.atan(0.5);
+var INTRO_K = 1.72, introK = INTRO_K;   // 进场时把取景拉远，再收回 1
+var FALLBACK_Z = 4.3;
+var target = new THREE.Vector3(0.10, 1.72, 0.18);
+var SPAN = null, ROOT = null, FLOOR = null;
+var floorEl = stage.querySelector('.floor');
+
+function place() {
+  camera.position.set(
+    target.x + 26 * Math.cos(el) * Math.sin(az),
+    target.y + 26 * Math.sin(el),
+    target.z + 26 * Math.cos(el) * Math.cos(az));
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+}
+
+// 房子在这个机位下占多大（世界单位，相对画面中心的半宽、半高）。
+// 量真实顶点不量包围盒：这房子带坡屋顶，包围盒投影 (4.20/4.26) 比真实轮廓
+// (3.30/3.82) 大一圈，照包围盒取景房子永远撑不满。
+var _v = new THREE.Vector3();
+function measureSpan() {
+  if (!ROOT) return null;
+  var mx = 0, my = 0;
+  ROOT.traverse(function (o) {
+    if (!o.isMesh || !o.geometry) return;
+    var pos = o.geometry.attributes.position;
+    if (!pos) return;
+    var step = Math.max(1, Math.floor(pos.count / 200));
+    for (var n = 0; n < pos.count; n += step) {
+      _v.fromBufferAttribute(pos, n)
+        .applyMatrix4(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+      if (Math.abs(_v.x) > mx) mx = Math.abs(_v.x);
+      if (Math.abs(_v.y) > my) my = Math.abs(_v.y);
+    }
+  });
+  return { x: mx, y: my };
+}
+
+var composer = null;
+function size() {
+  var w = stage.clientWidth, h = cv.clientHeight || stage.clientHeight, a = w / h;
+  renderer.setSize(w, h, false);
+  if (composer) composer.setSize(w, h);
+
+  // 房子多大、摆哪，由「姓名那块到屏幕右缘之间还剩多少」算出来
+  // 先按高度定 zoom，算出房子在屏幕上多宽，再把它的右缘贴到正文那条栏的右边界上
+  // —— 这样房子和下面的模块共用同一条右边线。
+  var z = FALLBACK_Z, off = 0;
+  if (SPAN) {
+    var wide = w > 860, mid = w / 2;
+    z = SPAN.y / (wide ? 0.80 : 0.90);
+    var halfW = SPAN.x * h / (2 * z);
+    if (wide) {
+      var sl = stage.getBoundingClientRect().left;
+      var railEl = stage.querySelector('.rail');
+      var rail = railEl.getBoundingClientRect();
+      var gutPx = parseFloat(getComputedStyle(railEl).paddingLeft) || 0;
+      var rightLim = rail.right - sl - gutPx;
+      var leftLim = plateEl.getBoundingClientRect().right - sl + 24;
+      var avail = Math.max(w * 0.3, rightLim - leftLim);
+      if (halfW * 2 > avail) { z = SPAN.x * h / avail; halfW = avail / 2; }
+      mid = rightLim - halfW * 1.05;   // 顶点采样会略微低估轮廓，留一点余量
+      if (mid - halfW < leftLim) mid = (leftLim + rightLim) / 2;
+    } else {
+      var maxHalf = w * 0.46;
+      if (halfW > maxHalf) { z = SPAN.x * h / (2 * maxHalf); halfW = maxHalf; }
+    }
+    z *= introK;
+    off = -(mid - w / 2) * 2 * z / h;
+  } else {
+    z *= introK;
+  }
+  camera.left = -z * a + off; camera.right = z * a + off;
+  camera.top = z; camera.bottom = -z;
+  camera.updateProjectionMatrix();
+}
+
+var HOT = [], anchors = {};
+var loader = new THREE.GLTFLoader();
+var draco = new THREE.DRACOLoader();
+draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/');
+loader.setDRACOLoader(draco);
+
+loader.load('model/room.glb', function (gl) {
+  ROOT = gl.scene;
+  var buckets = {};
+  ITEMS.forEach(function (it) { buckets[it.key] = []; });
+
+  ROOT.traverse(function (o) {
+    if (!o.isMesh) return;
+    var nm = o.name || '';
+    var isGlass = /玻璃/.test(nm), isGlow = /金线|光锥|画面/.test(nm);
+    o.castShadow = !isGlass && !isGlow;
+    o.receiveShadow = !isGlass && !isGlow;
+    if (o.material) {
+      ['map','normalMap','roughnessMap','aoMap','emissiveMap','metalnessMap'].forEach(function (k) {
+        var t = o.material[k];
+        if (t) { t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+                 t.anisotropy = 8; t.needsUpdate = true; }
+      });
+      o.material.envMapIntensity = isGlass ? 0.72 : 0.95;
+      if (isGlass) {
+        o.material = new THREE.MeshBasicMaterial({ color: 0xc9873c, transparent: true,
+          opacity: 0.58, depthWrite: false, side: THREE.DoubleSide });
+      }
+      if (isGlow && !/金线/.test(nm)) {
+        o.material.transparent = true;
+        o.material.blending = THREE.AdditiveBlending;
+        o.material.depthWrite = false;
+        o.material.opacity = /光锥/.test(nm) ? 0.075 : 0.88;
+      }
+      if (/画面/.test(nm) && o.material.emissive) {
+        o.material.emissive.setHex(0xffffff); o.material.emissiveIntensity = 1.35;
+      }
+    }
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (ITEMS[i].re.test(nm)) { buckets[ITEMS[i].key].push(o); break; }
+    }
+  });
+
+  ITEMS.forEach(function (it) {
+    var ms = buckets[it.key];
+    if (!ms.length) { if (window.console) console.warn('[room] missing', it.key); return; }
+    ms.forEach(function (m) {
+      m.material = m.material.clone();
+      if (m.material.emissive) m._base = m.material.emissive.clone();
+    });
+    HOT.push({ item: it, meshes: ms, lit: 0 });
+  });
+
+  scene.add(ROOT);
+  ROOT.updateMatrixWorld(true);
+  var rb = new THREE.Box3().setFromObject(ROOT);
+  FLOOR = new THREE.Vector3((rb.min.x + rb.max.x) / 2, rb.min.y + 0.04, (rb.min.z + rb.max.z) / 2);
+
+  HOT.forEach(function (h) {
+    h.meshes.forEach(function (m) {
+      if (m.geometry) { m.geometry.computeBoundingSphere(); m.geometry.computeBoundingBox(); }
+    });
+    var use = h.meshes;
+    if (h.item.an) {
+      var sub = h.meshes.filter(function (m) { return h.item.an.test(m.name || ''); });
+      if (sub.length) use = sub;
+    }
+    var box = new THREE.Box3();
+    use.forEach(function (m) { box.expandByObject(m); });
+    // 中心往上四成：竖着的机械臂和趴着的乌鸦都落得进轮廓里
+    var c = box.getCenter(new THREE.Vector3());
+    anchors[h.item.key] = new THREE.Vector3(c.x, c.y + (box.max.y - c.y) * 0.42, c.z);
+  });
+
+  place(); SPAN = measureSpan(); size();
+
+  loading.style.opacity = '0';
+  setTimeout(function () { loading.style.display = 'none'; }, 950);
+
+  var t0 = performance.now(), DUR = 1600;
+  (function intro(now) {
+    var k = Math.min(1, (now - t0) / DUR);
+    introK = INTRO_K + (1 - INTRO_K) * (1 - Math.pow(1 - k, 3));
+    size(); dirty = true;
+    if (k < 1) requestAnimationFrame(intro);
+  })(t0);
+  // 页面在后台标签时 rAF 会被冻结，进场动画要有兜底
+  setTimeout(function () {
+    if (introK !== 1) { introK = 1; size(); dirty = true; }
+  }, DUR + 600);
+
+  revealText();
+  floorEl.classList.add('in');
+  HOT.forEach(function (h, i) {
+    var p = pins[h.item.key];
+    if (p) setTimeout(function () { p.classList.add('in', 'live'); }, 950 + i * 150);
+  });
+}, function (p) {
+  if (p.total) loading.textContent = 'entering the room · ' + Math.round(p.loaded / p.total * 100) + '%';
+}, function () { noGL('glb failed'); });
+
+/* 后期分级：和 Blender 端同一组。背景是透明的，所以只落在房子上 */
+var Grade = {
+  uniforms: {
+    tDiffuse:{value:null},
+    lift:{value:new THREE.Vector3(0.800,0.855,0.925)},
+    gamma:{value:new THREE.Vector3(1.000,1.020,1.075)},
+    gain:{value:new THREE.Vector3(1.105,1.012,0.868)},
+    sat:{value:1.16}
+  },
+  vertexShader:[
+    'varying vec2 vUv;',
+    'void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }'
+  ].join('\n'),
+  fragmentShader:[
+    'uniform sampler2D tDiffuse;',
+    'uniform vec3 lift; uniform vec3 gamma; uniform vec3 gain; uniform float sat;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vec4 c = texture2D(tDiffuse, vUv);',
+    '  if (c.a < 0.004) { gl_FragColor = vec4(0.0); return; }',
+    '  vec3 x = ((c.rgb - 1.0) * lift + 1.0) * gain;',
+    '  x = pow(max(x, vec3(0.0)), vec3(1.0)/gamma);',
+    '  x = clamp(x, 0.0, 1.0);',
+    '  float L = dot(x, vec3(0.299, 0.587, 0.114));',
+    '  x = clamp(L + (x - L) * sat, 0.0, 1.0);',
+    '  gl_FragColor = vec4(x, c.a);',
+    '}'
+  ].join('\n')
+};
+composer = new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene, camera));
+var gradePass = new THREE.ShaderPass(Grade);
+gradePass.renderToScreen = true;
+gradePass.material.blending = THREE.NoBlending;
+composer.addPass(gradePass);
+
+/* ---- 热点跟着物件走 ---- */
+var tmp = new THREE.Vector3(), dirty = true;
+function placePins() {
+  if (!ROOT) return;
+  var w = stage.clientWidth, h = cv.clientHeight || stage.clientHeight;
+  if (FLOOR) {
+    tmp.copy(FLOOR).project(camera);
+    floorEl.style.transform = 'translate(-50%,-8%) translate(' +
+      ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' +
+      ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+  }
+  HOT.forEach(function (hot) {
+    var a = anchors[hot.item.key], p = pins[hot.item.key];
+    if (!a || !p) return;
+    tmp.copy(a).project(camera);
+    p.style.transform = 'translate(-50%,-50%) translate(' +
+      ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' +
+      ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+  });
+}
+
+/* ---- 悬停 / 点击 ---- */
+var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hoverKey = null;
+function pick(ev) {
+  if (!ROOT) return null;
+  var r = cv.getBoundingClientRect();
+  ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+  ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+  ray.setFromCamera(ndc, camera);
+  var best = null, bd = Infinity;
+  for (var i = 0; i < HOT.length; i++) {
+    var hits = ray.intersectObjects(HOT[i].meshes, false);
+    if (hits.length && hits[0].distance < bd) { bd = hits[0].distance; best = HOT[i]; }
+  }
+  return best;
+}
+function setHover(key) {
+  if (key === hoverKey) return;
+  hoverKey = key;
+  HOT.forEach(function (h) { h.lit = (h.item.key === key) ? 1 : 0; });
+  cv.style.cursor = key ? 'pointer' : '';
+}
+
+var drag = false, moved = 0, lx = 0, ly = 0;
+cv.addEventListener('mousedown', function (e) { drag = true; moved = 0; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', function () { drag = false; });
+window.addEventListener('mousemove', function (e) {
+  if (drag) {
+    moved += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly);
+    az -= (e.clientX - lx) * 0.005;
+    el = Math.max(0.16, Math.min(1.18, el + (e.clientY - ly) * 0.0035));
+    lx = e.clientX; ly = e.clientY; place(); dirty = true; setHover(null);
+    return;
+  }
+  var r = cv.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+  var hot = pick(e);
+  setHover(hot ? hot.item.key : null);
+});
+cv.addEventListener('mouseleave', function () { setHover(null); });
+cv.addEventListener('click', function (e) {
+  if (moved > 6) return;
+  var hot = pick(e);
+  if (hot) { var el2 = document.querySelector(hot.item.to);
+             if (el2) el2.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
+Object.keys(pins).forEach(function (k) {
+  pins[k].addEventListener('mouseenter', function () { setHover(k); });
+  pins[k].addEventListener('mouseleave', function () { setHover(null); });
+});
+window.addEventListener('resize', function () {
+  place(); if (SPAN) SPAN = measureSpan(); size(); dirty = true;
+});
+
+place(); size();
+var visible = true;
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; },
+                           { threshold: 0.01 }).observe(stage);
+}
+var tp = performance.now();
+(function tick(now) {
+  requestAnimationFrame(tick);
+  if (!visible) return;
+  var pulse = 0.5 + 0.5 * Math.sin((now - tp) / 460);
+  HOT.forEach(function (h) {
+    h.meshes.forEach(function (m) {
+      if (!m.material || !m.material.emissive || !m._base) return;
+      if (h.lit) {
+        m.material.emissive.setRGB(
+          m._base.r + 0.17 + 0.07 * pulse,
+          m._base.g + 0.11 + 0.05 * pulse,
+          m._base.b + 0.04 + 0.02 * pulse);
+      } else if (!m.material.emissive.equals(m._base)) {
+        m.material.emissive.copy(m._base);
+      }
+    });
+  });
+  placePins();
+  composer.render();
+})(performance.now());
+
+})();
+</script>
+</body>
+</html>

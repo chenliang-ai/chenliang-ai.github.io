@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collection Protocol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Chivo:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v8">
+
+<header class="case-head">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr;&nbsp;&nbsp;Chen Liang</a>
+    <p class="kicker">FortyFive Labs &middot; Jan&ndash;Aug 2026 &middot; Data Analyst &amp; Research Intern</p>
+    <h1>Writing the collection protocol for a robot-learning dataset</h1>
+    <p class="standfirst">FortyFive Labs is an MIT CSAIL spinout building data infrastructure for robot learning. I spent eight months on the question sitting underneath all of it: what has to be true of a demonstration before a model can learn from it?</p>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Problem</h2>
+    <div class="sec-body prose">
+      <p>Human demonstration data looks easy to collect and is not. Two operators recording the same task will frame the scene differently, move at different speeds, recover from mistakes differently, and quietly disagree about what counts as success. Those differences do not average out. They become variance the policy has to fight, and nobody notices until training is already underway.</p>
+      <p>What was missing was not equipment. It was a written protocol specific enough that compliance could be checked, and a task list specific enough that two people would record the same thing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Protocol</h2>
+    <div class="sec-body prose">
+      <p>The operator SOP fixed the parameters that were silently varying:</p>
+      <ul class="protocol">
+        <li><span class="k">Capture</span><span class="v">dual egocentric cameras, fixed relative mount</span></li>
+        <li><span class="k">Framing</span><span class="v">both hands and the full workspace in frame throughout</span></li>
+        <li><span class="k">Lighting</span><span class="v">standardized; no mid-episode change</span></li>
+        <li><span class="k">Episode</span><span class="v">&le; 30 s, one intent per episode</span></li>
+        <li><span class="k">Scene variation</span><span class="v">randomized distractor objects per take</span></li>
+        <li><span class="k">Substitution</span><span class="v">explicit rules for which objects may stand in for which</span></li>
+        <li><span class="k">Termination</span><span class="v">stated start condition and success criterion, per task</span></li>
+      </ul>
+      <p>On top of it, a 100-task checklist across household and workshop scenes. Each task carried its own start condition and success criterion &mdash; the part that makes a task list a specification rather than a wish list. It is what lets a reviewer reject an episode without arguing about it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Downstream</h2>
+    <div class="sec-body prose">
+      <p>Capture workflows for both dexterous-hand and gripper teleoperation, with the annotation and quality-control procedure attached to them, so review happened against the criterion the task had already stated.</p>
+      <p>Alongside the collection work I surveyed the research landscape the data was meant to feed &mdash; vision-language-action models, world models, sim-to-real, dexterous manipulation, continual learning &mdash; and wrote it up as an internal reading set and an industry map. Part of that was taking published research posts apart into a taxonomy of method choices, so the team could see which approaches were converging and which were one lab&rsquo;s habit.</p>
+      <p>The rest of the role was coordination: structured one-on-ones with research and design staff, an ownership map that came out of them, and task tracking across the research team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Scope</h2>
+    <div class="sec-body prose">
+      <p>FortyFive was ten people. What a lab that size is short of is not hands &mdash; it is a single path running from a research idea to a protocol, to a dataset, to the page that explains the dataset to someone outside the building. For eight months I was that path.</p>
+      <p>The work followed it: protocol design, then capture workflows, then the annotation and quality-control procedure, then the research synthesis and industry map that said what the data was for, then the one-on-ones and the ownership map that kept the research team&rsquo;s tasks from colliding. Attribution at an early-stage company is messy, so what I can point to are the artifacts rather than a job title &mdash; which is the more honest unit anyway.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Take</h2>
+    <div class="sec-body prose">
+      <p>The protocol is a research object. Deciding that an episode runs under thirty seconds, that distractors are randomized, that one object may substitute for another &mdash; each of those is a claim about what the model should be invariant to. Write them down and they become hypotheses you can test. Leave them implicit and they become noise you end up attributing to the architecture.</p>
+      <p>That is the thread I want to keep pulling: collection design as a first-class experimental variable, not the setup step before the real work.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">Chen Liang</a></span>
+    <span>No proprietary data, client information or internal materials included</span>
+  </div>
+</footer>
