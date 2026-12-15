@@ -114,7 +114,12 @@
   /* ================= 自我介绍 ================= */
   .intro{max-width:var(--max);margin:0 auto;
          padding:clamp(3.4rem,9vh,6rem) var(--gut) clamp(2rem,5vh,3.2rem);
-         display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,4rem)}
+         display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,4rem);
+         align-items:start}
+  .intro .keys{margin:clamp(1.4rem,3.4vh,2.2rem) 0 0;font-family:var(--mono);
+               font-size:0.68rem;letter-spacing:0.13em;line-height:2.1;
+               text-transform:uppercase;color:var(--faint);
+               padding-top:clamp(1rem,2.4vh,1.5rem);border-top:1px solid var(--rule)}
   .intro .lede{font-family:var(--display);font-size:clamp(1.34rem,2.4vw,1.82rem);
                line-height:1.44;margin:0;font-weight:500;font-optical-sizing:auto}
   .intro .body p{margin:0 0 1.05rem;font-size:1.02rem;line-height:1.78;color:var(--read)}
@@ -123,6 +128,7 @@
                display:flex;flex-direction:column;align-items:flex-start}
   .intro .meta a{text-decoration:none;transition:color .22s}
   .intro .meta a:hover{color:var(--accent)}
+  .intro .meta .ask{margin-top:0.45rem;color:var(--soft);letter-spacing:0.03em}
 
   /* ================= 章节头 ================= */
   .chap{margin:clamp(4.2rem,10.5vh,7rem) 0 clamp(2.1rem,4.6vh,3.3rem);
@@ -358,7 +364,7 @@
   <div class="rail">
     <div class="plate" id="plate">
       <p class="eyebrow">UC Berkeley &middot; MCB &amp; Data Science</p>
-      <h1>Chen Liang</h1>
+      <h1>Chen Liang<span class="zh">梁宸</span></h1>
     </div>
     <p class="cue" id="cue">four things in this room &mdash; <b>click one</b> &middot; drag to turn</p>
   </div>
@@ -368,28 +374,36 @@
 </section>
 
 <section class="intro">
-  <p class="lede">I build things that make a model explain itself to the person it is about &mdash;
-    a patient, a student, a stranger with a bird in their camera roll.</p>
+  <div class="side">
+    <p class="lede">I build things that make a model explain itself to the person it is about
+      &mdash; a patient, a student, a stranger with a bird in their camera roll.</p>
+    <p class="keys">Human&ndash;Computer Interaction &middot; AI literacy &middot;
+      Data collection for robot learning</p>
+  </div>
   <div class="body">
-    <p>Senior at UC Berkeley, studying Molecular &amp; Cell Biology with a minor in Data Science.
-       My work sits between the model and the person reading it: clinical reports rewritten for
-       the patient, a decision tree redrawn until a student could follow it alone, a segmentation
-       failure traced back to the words we used to ask for it.</p>
-    <p>Two labs taught me the two halves of that problem. At the
-       <a href="https://techlab.ucsf.edu/" target="_blank" rel="noopener">UCSF TECH Lab</a>,
-       with PI <a href="https://peterwashington.github.io" target="_blank" rel="noopener">Peter Y. Washington</a>,
-       I built the interfaces &mdash; a clinician should be able to argue with a decision
-       boundary, not nod at a definition of overfitting. At FortyFive Labs I wrote what comes
-       earlier: the operator SOP and the 100-task taxonomy that decide what a policy ever
-       gets to see.</p>
-    <p>Outside all of this I watch birds &mdash; 431 species, 1,339 photographs, across
-       eighteen cities. <i>rookie to roc</i> came out of that: a passport of
-       every bird I have met, each one returned as the creature the
+    <p>I&rsquo;m a senior at UC Berkeley in Molecular &amp; Cell Biology, minoring in Data
+       Science &mdash; a path that ran from wet-lab immunology through data science into
+       robot-learning infrastructure. I work with
+       <a href="https://peterwashington.github.io" target="_blank" rel="noopener">Peter Y. Washington</a>
+       at the <a href="https://techlab.ucsf.edu/" target="_blank" rel="noopener">UCSF TECH Lab</a>,
+       and spent 2026 at FortyFive Labs with Ge Yang.</p>
+
+    <p>I study how people come to rely on AI, and how to build systems that help them rely on
+       it when it is right and question it when it is not. I have come at that from both ends.
+       At UCSF I built the interfaces &mdash; six demos that let a clinician argue with a
+       decision boundary instead of nodding at a definition of overfitting; one of my failed
+       versions became Figure&nbsp;3 of the paper. At FortyFive I wrote what comes earlier:
+       the operator SOP and the 100-task taxonomy that decide what a policy ever gets to see.</p>
+
+    <p>Outside that I photograph birds. <i>rookie to roc</i> came out of it &mdash; a passport
+       of every bird I have met, each one returned as the creature the
        <i>Classic of Mountains and Seas</i> says it is.</p>
+
     <p class="meta">
-      <span>Senior &middot; graduating May 2027</span>
+      <span>Graduating May 2027 &middot; Fall 2027 applicant</span>
       <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">co-author, <i>npj Digital Medicine</i> 2026 &nearr;</a>
       <a href="mailto:alphee@berkeley.edu">alphee@berkeley.edu</a>
+      <span class="ask">Write about interfaces, protocols, or birds.</span>
     </p>
   </div>
 </section>
