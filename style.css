@@ -492,3 +492,11 @@ figcaption {
 @media (max-width: 54rem) {
   .cards { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
+
+.card .cred {
+  display: block; margin-top: 0.85rem; padding-left: 0.8rem;
+  border-left: 2px solid var(--amber);
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em;
+  line-height: 1.74; color: var(--ink-soft);
+}
+.card .cred b { font-weight: 500; color: var(--amber); }
