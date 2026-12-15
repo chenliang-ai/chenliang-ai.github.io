@@ -2,11 +2,20 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chen Liang · Full CV</title>
+<title>Chen Liang · CV</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Chivo:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v10">
 
-<p class="backlink"><a href="index.html">&larr; Back to the room</a></p>
+<header class="top" id="topbar">
+  <div class="bar">
+    <a class="me" href="index.html">&larr;&nbsp;&nbsp;Chen Liang</a>
+    <span class="r">
+      <a href="cv.pdf" target="_blank" rel="noopener">pdf &nearr;</a>
+      <a href="https://www.linkedin.com/in/chen-liang-979bba273" target="_blank" rel="noopener">linkedin &nearr;</a>
+      <a href="mailto:alphee@berkeley.edu">email</a>
+    </span>
+  </div>
+</header>
 <header class="hero">
   <div class="plot">
     <canvas id="field" aria-hidden="true"></canvas>
@@ -249,18 +258,6 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <div class="sec-body">
-      <ul class="contact">
-        <li><a href="mailto:alphee@berkeley.edu">alphee@berkeley.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/chen-liang-979bba273">LinkedIn &nearr;</a></li>
-        <li><a href="cv.pdf">Curriculum vitae, PDF &nearr;</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -452,5 +449,19 @@
     });
   }, { threshold: 0.08 });
   tapes.forEach(function (v) { io.observe(v); });
+})();
+</script>
+
+<script>
+(function () {
+  var bar = document.getElementById('topbar');
+  if (!bar) return;
+  var on = false;
+  function tick() {
+    var want = window.scrollY > 120;
+    if (want !== on) { on = want; bar.classList.toggle('stuck', on); }
+  }
+  addEventListener('scroll', tick, { passive: true });
+  tick();
 })();
 </script>

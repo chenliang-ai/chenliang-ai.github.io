@@ -530,3 +530,23 @@ figcaption {
 .source a { color: var(--amber); text-decoration: none; border-bottom: 1px solid transparent; }
 .source a:hover { border-bottom-color: var(--amber); }
 @media (max-width: 54rem) { .source li { flex-direction: column; gap: 0.1rem; } }
+
+/* ---- 固定顶栏：和首页同一套 ---- */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+       transition: background .34s ease, border-color .34s ease; }
+.top .bar { max-width: 74rem; margin: 0 auto;
+       display: flex; justify-content: space-between; align-items: center;
+       padding: clamp(0.85rem, 2.3vh, 1.35rem) clamp(1.4rem, 4.2vw, 4rem);
+       font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em;
+       color: var(--ink-faint); }
+.top a { text-decoration: none; transition: color .22s; }
+.top a:hover { color: var(--amber); }
+.top .r { display: flex; gap: clamp(0.95rem, 2.4vw, 1.5rem); }
+.top .me { color: var(--ink); }
+.top.stuck { background: rgba(239,235,226,.9); border-bottom: 1px solid var(--rule);
+       -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@media (max-width: 520px) {
+  .top .bar { font-size: 0.69rem; }
+  .top .me { font-size: 0; }
+  .top .me::before { content: "\2190"; font-size: 0.95rem; }
+}
