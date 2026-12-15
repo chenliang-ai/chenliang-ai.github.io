@@ -500,3 +500,33 @@ figcaption {
   line-height: 1.74; color: var(--ink-soft);
 }
 .card .cred b { font-weight: 500; color: var(--amber); }
+
+/* ---- 作品页里的照片组 + 来源和撤下 ---- */
+.plates { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin: 0; }
+.plates figure { margin: 0; overflow: hidden; background: var(--surface); grid-column: span 2; }
+.plates figure.wide { grid-column: span 6; }
+.plates figure.half { grid-column: span 3; }
+.plates img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  aspect-ratio: 3 / 2; filter: saturate(0.94);
+  transition: transform .6s cubic-bezier(.2,.7,.3,1), filter .4s;
+}
+.plates figure.wide img { aspect-ratio: 21 / 9; }
+.plates figure:hover img { transform: scale(1.035); filter: saturate(1); }
+@media (max-width: 54rem) {
+  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plates figure, .plates figure.half { grid-column: span 1; }
+  .plates figure.wide { grid-column: span 2; }
+}
+
+.source {
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em;
+  line-height: 1.9; color: var(--ink-faint);
+}
+.source li { display: flex; gap: 1.1rem; }
+.source .k { min-width: 7.5rem; text-transform: uppercase; letter-spacing: 0.11em; font-size: 0.62rem; padding-top: 0.25rem; }
+.source .v { color: var(--ink-soft); }
+.source a { color: var(--amber); text-decoration: none; border-bottom: 1px solid transparent; }
+.source a:hover { border-bottom-color: var(--amber); }
+@media (max-width: 54rem) { .source li { flex-direction: column; gap: 0.1rem; } }

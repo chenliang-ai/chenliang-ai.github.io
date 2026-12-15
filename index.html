@@ -174,6 +174,74 @@
   .foot .ic a:hover{color:var(--accent);transform:translateY(-1px)}
   .foot .ic svg{width:19px;height:19px;display:block;fill:currentColor}
 
+  /* ================= Art：艺术与科技周 ================= */
+  .art{max-width:var(--max);margin:0 auto;
+       padding:clamp(3.4rem,8.5vh,5.6rem) var(--gut) 0}
+  .art h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
+          letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
+          margin:0 0 1.8rem}
+  .art .head{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);
+             gap:1.4rem clamp(1.6rem,4.5vw,3.6rem);align-items:start}
+  .art .ttl{font-family:var(--display);font-weight:400;font-style:italic;
+            font-size:clamp(1.45rem,3.1vw,2.05rem);line-height:1.22;
+            color:var(--ink);margin:0 0 0.75rem}
+  .art .where{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.07em;
+              line-height:1.85;color:var(--faint);display:block}
+  .art .say{font-size:0.97rem;line-height:1.78;color:var(--read);margin:0}
+  .art .say + .say{margin-top:0.85rem}
+  .art .say b{font-weight:400;color:var(--ink)}
+  .art .links{margin-top:1.15rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;
+              font-family:var(--mono);font-size:0.72rem;letter-spacing:0.05em}
+  .art .links a{color:var(--accent);text-decoration:none;
+                border-bottom:1px solid transparent;transition:border-color .2s}
+  .art .links a:hover{border-color:var(--accent)}
+
+  .art .grid{margin-top:clamp(1.6rem,4vh,2.6rem);display:grid;
+             grid-template-columns:repeat(6,minmax(0,1fr));
+             gap:clamp(0.4rem,1vw,0.72rem)}
+  .art .grid figure{margin:0;overflow:hidden;background:var(--warm);
+             grid-column:span 2}
+  .art .grid figure.wide{grid-column:span 6}
+  .art .grid figure.half{grid-column:span 3}
+  .art .grid img{display:block;width:100%;height:100%;object-fit:cover;
+             aspect-ratio:3/2;filter:saturate(0.94);
+             transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .4s}
+  .art .grid figure.wide img{aspect-ratio:21/9}
+  .art .grid figure:hover img{transform:scale(1.035);filter:saturate(1)}
+  .art .credit{margin:0.95rem 0 0;font-family:var(--mono);font-size:0.66rem;
+             letter-spacing:0.05em;line-height:1.8;color:var(--faint)}
+  @media (max-width:760px){
+    .art .head{grid-template-columns:minmax(0,1fr)}
+    .art .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .art .grid figure,.art .grid figure.half{grid-column:span 1}
+    .art .grid figure.wide{grid-column:span 2}
+  }
+
+  /* ================= Leadership ================= */
+  .lead{max-width:var(--max);margin:0 auto;
+        padding:clamp(3.2rem,8vh,5.2rem) var(--gut) 0}
+  .lead h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
+           letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
+           margin:0 0 1.5rem}
+  .lead ol{list-style:none;margin:0;padding:0}
+  .lead li{display:grid;grid-template-columns:minmax(0,5.4rem) minmax(0,1fr);
+           gap:0 clamp(0.9rem,2.4vw,1.7rem);
+           padding:1.05rem 0;border-top:1px solid var(--rule)}
+  .lead li:last-child{border-bottom:1px solid var(--rule)}
+  .lead .yr{font-family:var(--mono);font-size:0.71rem;letter-spacing:0.05em;
+            color:var(--faint);padding-top:0.3em;white-space:nowrap}
+  .lead .ev{font-size:0.95rem;line-height:1.63;color:var(--read)}
+  .lead .ev b{font-weight:400;color:var(--ink)}
+  .lead .ev .role{display:block;font-family:var(--mono);font-size:0.68rem;
+            letter-spacing:0.06em;color:var(--accent);margin-bottom:0.3rem}
+  .lead .ev a{color:var(--ink);text-decoration:none;
+            border-bottom:1px solid var(--rule);transition:color .2s,border-color .2s}
+  .lead .ev a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:560px){
+    .lead li{grid-template-columns:minmax(0,1fr)}
+    .lead .yr{padding-top:0;padding-bottom:0.3rem}
+  }
+
   /* ================= Journey 时间线 ================= */
   .journey{max-width:var(--max);margin:0 auto;
            padding:clamp(3.2rem,8vh,5.2rem) var(--gut) 0}
@@ -204,7 +272,8 @@
   /* 加 ?still=1 打开：只留 3D，用来重新生成静态兜底图 */
   body.still .top,body.still .plate,body.still .cue,body.still #pins,
   body.still #loading,body.still .intro,body.still .works,
-  body.still .cite,body.still .foot,body.still .journey{display:none!important}
+  body.still .cite,body.still .foot,body.still .journey,
+  body.still .art,body.still .lead{display:none!important}
 
   /* 没有 WebGL 时整块舞台退成纵向排版，不然静态图会盖住姓名 */
   body.noweb #stage{height:auto;padding-bottom:1.4rem;display:flex;flex-direction:column}
@@ -372,6 +441,77 @@
   using generative AI tools. <i>npj Digital Medicine</i> 9, 609 (2026).
   <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">doi &nearr;</a></p>
 
+<section class="art">
+  <h3>Art</h3>
+  <div class="head">
+    <div>
+      <p class="ttl">The Value of&nbsp;Learning</p>
+      <span class="where">
+        Art &amp; Technology Week 2025<br>
+        Tsinghua University Art Museum, Beijing<br>
+        22&ndash;28 November 2025
+      </span>
+    </div>
+    <div>
+      <p class="say">The museum wanted to ask what learning is still for, now that retrieval is
+         free and a machine can hold more of it than any of us. I did the thematic planning and
+         ran the week end to end &mdash; two exhibitions, <i>The Garden of Forking Paths</i> and
+         <i>Mirror World: Machine, Algorithm and Aura</i>, and twenty sessions built outward from
+         the agenda: speakers booked, running order argued, the hall turned around between panels.</p>
+      <p class="say">The museum counted <b>155 scholars</b> and <b>41 early-career researchers</b>
+         through the programme. The exhibitions stayed open until 4 January 2026.</p>
+      <p class="links">
+        <a href="work-art-technology.html">What I actually did &rarr;</a>
+        <a href="https://mp.weixin.qq.com/s/HJRCnCgm3TyYzujdluQQRA" target="_blank" rel="noopener">Museum announcement &nearr;</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <figure class="wide"><img src="media/art/atw-open.jpg" loading="lazy" decoding="async"
+      alt="The opening ceremony of Art &amp; Technology Week 2025: a full auditorium facing a lit stage."></figure>
+    <figure><img src="media/art/atw-01.jpg" loading="lazy" decoding="async"
+      alt="A dark corridor ending in a large perforated panel of light."></figure>
+    <figure><img src="media/art/atw-02.jpg" loading="lazy" decoding="async"
+      alt="A gallery lit green, with screens mounted on open scaffolding."></figure>
+    <figure><img src="media/art/atw-03.jpg" loading="lazy" decoding="async"
+      alt="A visitor in a red coat standing in front of a neon wall piece."></figure>
+    <figure><img src="media/art/atw-04.jpg" loading="lazy" decoding="async"
+      alt="A visitor wearing a headset in front of a screen showing a meal laid out on a table."></figure>
+    <figure><img src="media/art/atw-05.jpg" loading="lazy" decoding="async"
+      alt="Humanoid robots on a purple-lit stage at the Night of Art and Technology."></figure>
+    <figure><img src="media/art/atw-06.jpg" loading="lazy" decoding="async"
+      alt="The museum hall during the Night of Art and Technology, lit purple and filled with guests."></figure>
+  </div>
+  <p class="credit">Exhibition and event photography: Xiao Fei, courtesy Tsinghua University Art Museum.</p>
+</section>
+
+<section class="lead">
+  <h3>Leadership</h3>
+  <ol>
+    <li><span class="yr">2026</span><span class="ev">
+      <b>Dialight</b> &mdash; ten people across Beijing and the Bay, in two time zones and two
+      languages. I pushed for the SDG Open Hack&rsquo;s sub-track to accept teams based outside
+      China, and we entered through it.</span></li>
+
+    <li><span class="yr">2025</span><span class="ev">
+      <span class="role">Thematic planning and end-to-end execution</span>
+      <b>Art &amp; Technology Week</b>, Tsinghua University Art Museum &mdash; two exhibitions,
+      twenty sessions, 155 scholars and 41 early-career researchers through the programme.
+      <a href="work-art-technology.html">Read &rarr;</a></span></li>
+
+    <li><span class="yr">2024</span><span class="ev">
+      <span class="role">Marketing and events lead</span>
+      <b>Berkeley China Summit</b> &mdash; publicity strategy and cross-team scheduling for an
+      international summit. 3,500+ campaign clicks, 268 tickets sold.</span></li>
+
+    <li><span class="yr">2023&ndash;25</span><span class="ev">
+      <span class="role">Founder and president</span>
+      <b>Asian Culture Club</b> &mdash; built it from nothing to 80+ members, running events for
+      up to 300 people.</span></li>
+  </ol>
+</section>
+
 <section class="journey">
   <h3>Journey</h3>
   <ol>
@@ -379,18 +519,9 @@
       <b>Institute of Microbiology, CAS</b> &mdash; synthetic microbiome consortia for
       low-temperature straw degradation, including in-situ field burial and recovery.</span></li>
 
-    <li><span class="yr">2024</span><span class="ev">
-      <b>Berkeley China Summit</b> &mdash; marketing and events lead.
-      3,500+ campaign clicks, 268 tickets sold.</span></li>
-
     <li><span class="yr">2025</span><span class="ev">
       <b>Peking University Third Hospital</b>, Central Laboratory &mdash; stroke-immunology
       assays at the bench: Western blot, ddPCR, cytokine panels, macrophage culture.</span></li>
-
-    <li><span class="yr">2025</span><span class="ev">
-      <b>Art &amp; Technology Week</b>, Tsinghua University Art Museum &mdash; thematic planning
-      and end-to-end execution: 2 exhibitions, 20 sessions, ~200 participants.
-      <a href="work-art-technology.html">Read &rarr;</a></span></li>
 
     <li><span class="yr">2025&ndash;26</span><span class="ev">
       <b>UCSF TECH Lab</b>, Clinical Informatics &mdash; interactive interfaces for clinical
