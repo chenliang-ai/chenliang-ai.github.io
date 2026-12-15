@@ -36,7 +36,7 @@
   .top .r{display:flex;gap:1.3rem}
 
   /* ================= 3D 展台 ================= */
-  #stage{position:relative;height:clamp(30rem,82svh,62rem);overflow:hidden;
+  #stage{position:relative;height:clamp(30rem,88svh,62rem);overflow:hidden;
          background:radial-gradient(62% 58% at 58% 50%, #f7f4ed 0%, #e6e0d1 100%)}
   #cv{display:block;width:100%;height:100%;position:relative;z-index:2}
   /* 房子底下垫一道柔影，不然浅底上它会飘着 */
@@ -114,11 +114,30 @@
   .intro .meta a{text-decoration:none;transition:color .22s}
   .intro .meta a:hover{color:var(--accent)}
 
+  /* ================= 章节头 ================= */
+  .chap{margin:clamp(4.2rem,10.5vh,7rem) 0 clamp(2.1rem,4.6vh,3.3rem);
+        padding-top:clamp(1rem,2.2vh,1.45rem);
+        border-top:1px solid var(--ink);
+        display:grid;grid-template-columns:clamp(2.4rem,5vw,3.6rem) minmax(0,1fr);
+        gap:0;align-items:baseline}
+  .chap .n{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.2em;
+           color:var(--faint);line-height:1;padding-top:0.5rem;
+           font-variant-numeric:tabular-nums}
+  .chap h3{grid-column:2;margin:0;font-family:var(--display);font-weight:400;
+           font-size:clamp(1.95rem,4.5vw,3rem);line-height:1.02;
+           letter-spacing:-0.012em;color:var(--ink);text-transform:none}
+  .chap .sub{grid-column:2;margin:0.72rem 0 0;font-family:var(--mono);
+             font-size:0.68rem;letter-spacing:0.1em;line-height:1.7;
+             color:var(--faint)}
+  @media (max-width:620px){
+    .chap{grid-template-columns:1fr;gap:0}
+    .chap .n{padding:0 0 0.5rem}
+    .chap h3,.chap .sub{grid-column:1}
+  }
+
   /* ================= 四个模块 ================= */
-  .works{max-width:var(--max);margin:0 auto;padding:0 var(--gut) clamp(2rem,6vh,4rem)}
-  .works h3{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.16em;
-            text-transform:uppercase;color:var(--faint);font-weight:400;
-            margin:0 0 1.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+  .works{max-width:var(--max);margin:0 auto;padding:0 var(--gut) clamp(2rem,6vh,4rem);
+         display:flow-root}
   .work{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);
         gap:clamp(1.2rem,3.4vw,3.2rem);
         align-items:center;text-decoration:none;cursor:pointer;
@@ -175,11 +194,7 @@
   .foot .ic svg{width:19px;height:19px;display:block;fill:currentColor}
 
   /* ================= Art：艺术与科技周 ================= */
-  .art{max-width:var(--max);margin:0 auto;
-       padding:clamp(3.4rem,8.5vh,5.6rem) var(--gut) 0}
-  .art h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
-          letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
-          margin:0 0 1.8rem}
+  .art{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:flow-root}
   .art .head{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);
              gap:1.4rem clamp(1.6rem,4.5vw,3.6rem);align-items:start}
   .art .ttl{font-family:var(--display);font-weight:400;font-style:italic;
@@ -218,11 +233,7 @@
   }
 
   /* ================= Leadership ================= */
-  .lead{max-width:var(--max);margin:0 auto;
-        padding:clamp(3.2rem,8vh,5.2rem) var(--gut) 0}
-  .lead h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
-           letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
-           margin:0 0 1.5rem}
+  .lead{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:flow-root}
   .lead ol{list-style:none;margin:0;padding:0}
   .lead li{display:grid;grid-template-columns:minmax(0,5.4rem) minmax(0,1fr);
            gap:0 clamp(0.9rem,2.4vw,1.7rem);
@@ -262,11 +273,7 @@
   }
 
   /* ================= Journey 时间线 ================= */
-  .journey{max-width:var(--max);margin:0 auto;
-           padding:clamp(3.2rem,8vh,5.2rem) var(--gut) 0}
-  .journey h3{font-family:var(--mono);font-size:0.72rem;font-weight:500;
-              letter-spacing:0.17em;text-transform:uppercase;color:var(--faint);
-              margin:0 0 1.7rem}
+  .journey{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:flow-root}
   .journey ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
   .journey li{position:relative;display:grid;
               grid-template-columns:minmax(0,5.4rem) minmax(0,1fr);
@@ -381,7 +388,7 @@
 </section>
 
 <main class="works">
-  <h3>Four things in this room</h3>
+  <header class="chap"><span class="n">I</span><h3>Work</h3><p class="sub">Four things in this room</p></header>
 
   <a class="work" id="w-kit" data-key="kit" data-tint="#f8e2a4"
      href="https://dialighthealth.com">
@@ -461,7 +468,7 @@
   <a href="https://doi.org/10.1038/s41746-026-03124-0" target="_blank" rel="noopener">doi &nearr;</a></p>
 
 <section class="art">
-  <h3>Art</h3>
+  <header class="chap"><span class="n">II</span><h3>Art</h3><p class="sub">The same job as the other three, done in a museum</p></header>
   <div class="head">
     <div>
       <p class="ttl">The Value of&nbsp;Learning</p>
@@ -506,7 +513,7 @@
 </section>
 
 <section class="lead">
-  <h3>Leadership</h3>
+  <header class="chap"><span class="n">III</span><h3>Leadership</h3><p class="sub">Six of them, 2023 &mdash; 2026</p></header>
   <ol>
     <li><span class="yr">2026</span><span class="ev">
       <b>Dialight</b> &mdash; I asked the SDG Open Hack to open its sub-track to teams based
@@ -525,7 +532,7 @@
       twenty sessions, 155 scholars and 41 early-career researchers through the programme.
       <a href="work-art-technology.html">Read &rarr;</a></span></li>
 
-    <li><span class="yr">2024</span><span class="ev">
+    <li><span class="yr">2023</span><span class="ev">
       <span class="role">Marketing and events lead</span>
       <b>Berkeley China Summit</b> &mdash; publicity strategy and cross-team scheduling for an
       international summit. 3,500+ campaign clicks, 268 tickets sold.</span></li>
@@ -576,8 +583,8 @@
     <figure>
       <span class="f"><img src="media/lead/acc-tutorial.jpg" loading="lazy" decoding="async"
         alt="A printed handout titled Digital Chinese Calligraphy Tutorial, showing how to build a horizontal brush stroke from splines."></span>
-      <figcaption>Asian Culture Club &mdash; the handout for a session on
-        rebuilding brush strokes as splines.</figcaption>
+      <figcaption>Asian Culture Club &mdash; a tutorial I wrote, rebuilding each
+        brush stroke as a spline so it could be drawn without a brush.</figcaption>
     </figure>
     <figure>
       <span class="f"><img src="media/lead/acc-couplets.jpg" loading="lazy" decoding="async"
@@ -593,7 +600,7 @@
 </section>
 
 <section class="journey">
-  <h3>Journey</h3>
+  <header class="chap"><span class="n">IV</span><h3>Journey</h3><p class="sub">Where the work was done</p></header>
   <ol>
     <li><span class="yr">2023&ndash;24</span><span class="ev">
       <b>Institute of Microbiology, CAS</b> &mdash; synthetic microbiome consortia for
