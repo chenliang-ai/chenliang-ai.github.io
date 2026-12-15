@@ -241,6 +241,22 @@
     .lead li{grid-template-columns:minmax(0,1fr)}
     .lead .yr{padding-top:0;padding-bottom:0.3rem}
   }
+  .lead .shots{margin-top:clamp(1.7rem,4vh,2.5rem);display:grid;
+       grid-template-columns:repeat(6,minmax(0,1fr));
+       gap:clamp(1rem,2.4vh,1.5rem) clamp(0.5rem,1.2vw,0.85rem)}
+  .lead .shots figure{margin:0;grid-column:span 2}
+  .lead .shots figure.half{grid-column:span 3}
+  .lead .shots .f{display:block;overflow:hidden;background:var(--warm)}
+  .lead .shots img{display:block;width:100%;height:auto;aspect-ratio:3/2;
+       object-fit:cover;filter:saturate(0.94);
+       transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .4s}
+  .lead .shots figure:hover img{transform:scale(1.035);filter:saturate(1)}
+  .lead .shots figcaption{margin-top:0.55rem;font-family:var(--mono);font-size:0.63rem;
+       letter-spacing:0.05em;line-height:1.7;color:var(--faint)}
+  @media (max-width:760px){
+    .lead .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .lead .shots figure,.lead .shots figure.half{grid-column:span 1}
+  }
 
   /* ================= Journey 时间线 ================= */
   .journey{max-width:var(--max);margin:0 auto;
@@ -490,9 +506,15 @@
   <h3>Leadership</h3>
   <ol>
     <li><span class="yr">2026</span><span class="ev">
-      <b>Dialight</b> &mdash; ten people across Beijing and the Bay, in two time zones and two
-      languages. I pushed for the SDG Open Hack&rsquo;s sub-track to accept teams based outside
-      China, and we entered through it.</span></li>
+      <b>Dialight</b> &mdash; I asked the SDG Open Hack to open its sub-track to teams based
+      outside China. Once it did, I built the team that entered through it: ten people across
+      Beijing and the Bay, in two time zones and two languages.</span></li>
+
+    <li><span class="yr">2026</span><span class="ev">
+      <span class="role">Liaison and host</span>
+      <b>Tsinghua x-lab at Berkeley</b> &mdash; I made the introduction that brought a delegation
+      of twenty-odd to campus, then ran the day: schedule, hosting, and the walk around
+      Berkeley.</span></li>
 
     <li><span class="yr">2025</span><span class="ev">
       <span class="role">Thematic planning and end-to-end execution</span>
@@ -505,11 +527,46 @@
       <b>Berkeley China Summit</b> &mdash; publicity strategy and cross-team scheduling for an
       international summit. 3,500+ campaign clicks, 268 tickets sold.</span></li>
 
+    <li><span class="yr">2024</span><span class="ev">
+      <span class="role">Launch and editorial direction</span>
+      <b>Qingnian Pavilion</b> &mdash; an education channel I started on exam prep and turned
+      towards AI, technology and founder interviews. Past one million followers in three months;
+      7.5M across platforms.</span></li>
+
     <li><span class="yr">2023&ndash;25</span><span class="ev">
       <span class="role">Founder and president</span>
-      <b>Asian Culture Club</b> &mdash; built it from nothing to 80+ members, running events for
-      up to 300 people.</span></li>
+      <b>Asian Culture Club</b> &mdash; built from nothing to 80+ members, with an eight-person
+      committee running weekly programming and events up to 300 people, and three local
+      partnerships behind book drives and a campus dining campaign.</span></li>
   </ol>
+
+  <div class="shots">
+    <figure class="half">
+      <span class="f"><img src="media/lead/bcs-keynote.jpg" loading="lazy" decoding="async"
+        alt="The economics keynote at Berkeley China Summit 2024, slide reading Trading as an Economic Game."></span>
+      <figcaption>Berkeley China Summit 2024 &mdash; the economics keynote.</figcaption>
+    </figure>
+    <figure class="half">
+      <span class="f"><img src="media/lead/bcs-hall.jpg" loading="lazy" decoding="async"
+        alt="A full hall at Berkeley China Summit during Panel I, Artificial Intelligence: Application and Future."></span>
+      <figcaption>Panel I, &ldquo;Artificial Intelligence: Application and Future.&rdquo;</figcaption>
+    </figure>
+    <figure>
+      <span class="f"><img src="media/lead/xlab-gate.jpg" loading="lazy" decoding="async"
+        alt="The Tsinghua x-lab delegation holding a banner in front of Sather Gate at Berkeley."></span>
+      <figcaption>Tsinghua x-lab at Sather Gate, 2026.</figcaption>
+    </figure>
+    <figure>
+      <span class="f"><img src="media/lead/xlab-haas.jpg" loading="lazy" decoding="async"
+        alt="The delegation on the steps of the Haas School of Business at Berkeley."></span>
+      <figcaption>On the Haas steps.</figcaption>
+    </figure>
+    <figure>
+      <span class="f"><img src="media/lead/xlab-walk.jpg" loading="lazy" decoding="async"
+        alt="The delegation walking through the Berkeley campus during the visit."></span>
+      <figcaption>Walking the campus.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="journey">
@@ -545,7 +602,7 @@
     <li><span class="yr">2026 Dec</span><span class="ev">
       <b>Dialight</b> won the <b>S-Makers Social Value Award</b> at the Tencent S Conference,
       Beijing, after Second Prize in its sub-track at the SDG Open Hack, Tsinghua University
-      &mdash; a track I had helped open to students based outside China.
+      &mdash; the track I had asked them to open to students based outside China.
       42 families in Beijing were piloting it by then.
       <a href="https://dialighthealth.com" target="_blank" rel="noopener">dialighthealth.com &nearr;</a></span></li>
 
